@@ -580,3 +580,39 @@
     font-size: 15px;
   }
 }
+
+
+.dashboard-coming-soon {
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  color: var(--purple);
+}
+
+.dashboard-coming-soon h1 {
+  margin: 20px 0 10px;
+  font-family: var(--heading-font);
+  font-size: 32px;
+  color: var(--charcoal);
+}
+
+.dashboard-coming-soon p {
+  color: #89818F;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.dashboard-coming-soon button {
+  margin-top: 22px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: var(--purple);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
