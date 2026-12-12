@@ -1910,3 +1910,34 @@
     transition: none;
   }
 }
+
+.art-journey-section .creations-heading {
+  gap: 16px;
+}
+
+.art-journey-section .creations-heading>button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .art-journey-section .creations-heading {
+    align-items: flex-start;
+  }
+  
+  .art-journey-section .creations-heading>button {
+    padding: 10px 12px;
+    font-size: 11px;
+    gap: 6px;
+  }
+  
+  .art-journey-section .creations-heading>button svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+}
