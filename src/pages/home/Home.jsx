@@ -3,7 +3,15 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Heart, Palette } from 'lucide-react';
 import './Home.css';
 
-function Home() {
+function Home({ preview = false }) {
+  const PageLink = ({ to, className, children }) =>
+    preview ? (
+      <span className={className}>{children}</span>
+    ) : (
+      <Link to={to} className={className}>
+        {children}
+      </Link>
+    );
   return (
     <main className="home-page">
 
@@ -27,13 +35,13 @@ function Home() {
           </p>
 
           <div className="hero-actions">
-            <Link to="/gallery" className="primary-button">
+            <PageLink to="/gallery" className="primary-button">
               Explore My Works <ArrowRight size={17} />
-            </Link>
+            </PageLink>
 
-            <Link to="/about" className="secondary-button">
+            <PageLink to="/about" className="secondary-button">
               Get to Know Me
-            </Link>
+            </PageLink>
           </div>
 
           <div className="hero-note">
@@ -81,32 +89,32 @@ function Home() {
         </div>
 
         <div className="explore-grid">
-          <Link to="/gallery" className="explore-card card-pink">
+          <PageLink to="/gallery" className="explore-card card-pink">
             <span className="explore-icon">🖌️</span>
             <h3>My Works</h3>
             <p>Discover my artworks, characters, and creative projects.</p>
             <span className="explore-link">
               Explore collection <ArrowRight size={16} />
             </span>
-          </Link>
+          </PageLink>
 
-          <Link to="/about" className="explore-card card-purple">
+          <PageLink to="/about" className="explore-card card-purple">
             <span className="explore-icon">🌷</span>
             <h3>About Me</h3>
             <p>Get to know the person and imagination behind the creations.</p>
             <span className="explore-link">
               Get to know me <ArrowRight size={16} />
             </span>
-          </Link>
+          </PageLink>
 
-          <Link to="/journey" className="explore-card card-mint">
+          <PageLink to="/journey" className="explore-card card-mint">
             <span className="explore-icon">✨</span>
             <h3>My Journey</h3>
             <p>Little milestones, new discoveries, and creative growth.</p>
             <span className="explore-link">
               See my journey <ArrowRight size={16} />
             </span>
-          </Link>
+          </PageLink>
         </div>
       </section>
 
@@ -114,9 +122,9 @@ function Home() {
         <Sparkles size={23} />
         <h2>There's always something new to create.</h2>
         <p>Thank you for being part of my creative journey.</p>
-        <Link to="/gallery" className="ending-link">
+        <PageLink to="/gallery" className="ending-link">
           Discover my creations <ArrowRight size={17} />
-        </Link>
+        </PageLink>
       </section>
 
     </main>

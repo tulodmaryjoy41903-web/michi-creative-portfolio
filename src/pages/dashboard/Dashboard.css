@@ -2229,7 +2229,11 @@
 
 .preview-website-content {
   background: #FFF9F3;
-  color: #34303B;
+  overflow: hidden;
+}
+
+.preview-website-content .home-page {
+  width: 100%;
 }
 
 .preview-website-header {
