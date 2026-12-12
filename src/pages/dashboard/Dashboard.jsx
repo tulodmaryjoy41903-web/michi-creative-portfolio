@@ -22,6 +22,8 @@ import AddWork from './sections/AddWork';
 import Categories from './sections/Categories';
 import { initialCategories } from './sections/categoryData';
 import MyCreations from './sections/MyCreations';
+import ArtJourney from './sections/ArtJourney';
+
 
 const menuItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -143,7 +145,9 @@ function Dashboard() {
     creations={creations}
     setCreations={setCreations}
   />
-  ) : (
+  ): activeSection === 'journey' ? (
+      <ArtJourney />
+    ) : (
     <section className="dashboard-coming-soon">
       <Sparkles size={35} />
       <h1>
