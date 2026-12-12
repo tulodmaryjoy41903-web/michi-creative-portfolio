@@ -15,7 +15,7 @@ const availableCategories = [
 const filteredCreations = creations.filter((item) => {
   const matchesSearch =
     item.title.toLowerCase().includes(search.toLowerCase()) ||
-    item.description.toLowerCase().includes(search.toLowerCase());
+    (item.description || '').toLowerCase().includes(search.toLowerCase());
   
   const matchesStatus =
     statusFilter === 'all' || item.status === statusFilter;
@@ -137,6 +137,7 @@ const filteredCreations = creations.filter((item) => {
           </p>
         </div>
       ) : (
+      <>
         <div className="creations-grid">
           {filteredCreations.slice(0, visibleCount).map((item) => (
             <article className="creation-card" key={item.id}>
@@ -196,14 +197,16 @@ const filteredCreations = creations.filter((item) => {
             </article>
           ))}
         </div>
+
         {filteredCreations.length > visibleCount && (
-  <button
-    className="creations-load-more"
-    onClick={() => setVisibleCount((previous) => previous + 9)}
-  >
-    Load More Creations
-  </button>
-)}
+          <button
+            className="creations-load-more"
+            onClick={() => setVisibleCount((previous) => previous + 9)}
+          >
+            Load More Creations
+          </button>
+        )}
+      </>
       )}
     </section>
   );
