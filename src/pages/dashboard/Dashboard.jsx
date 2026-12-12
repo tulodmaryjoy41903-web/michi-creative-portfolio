@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import './Dashboard.css';
 import Overview from './sections/Overview';
+import AddWork from './sections/AddWork';
 
 const menuItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -121,6 +122,8 @@ function Dashboard() {
 <main className="dashboard-content">
   {activeSection === 'overview' ? (
     <Overview onNavigate={setActiveSection} />
+  ) : activeSection === 'add-work' ? (
+    <AddWork />
   ) : (
     <section className="dashboard-coming-soon">
       <Sparkles size={35} />
