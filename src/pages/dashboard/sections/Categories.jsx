@@ -11,31 +11,11 @@ import {
   ImagePlus,
 } from 'lucide-react';
 
-const initialCategories = [
-  {
-    id: 1,
-    name: 'Digital Art',
-    description: 'Drawings, illustrations, and digital experiments.',
-    color: '#D9C7ED',
-  },
-  {
-    id: 2,
-    name: 'Gacha Creations',
-    description: 'Characters, edits, and Gacha stories.',
-    color: '#F4DCE8',
-  },
-  {
-    id: 3,
-    name: 'Animation',
-    description: 'Animated works and motion experiments.',
-    color: '#C9F1E3',
-  },
-];
+
 
 const colors = ['#D9C7ED', '#F4DCE8', '#C9F1E3', '#FFE7C2', '#D6E8FA'];
 
-function Categories() {
-  const [categories, setCategories] = useState(initialCategories);
+function Categories({ categories, setCategories }) {
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [name, setName] = useState('');

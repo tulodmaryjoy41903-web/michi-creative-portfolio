@@ -20,6 +20,7 @@ import './Dashboard.css';
 import Overview from './sections/Overview';
 import AddWork from './sections/AddWork';
 import Categories from './sections/Categories';
+import { initialCategories } from './sections/categoryData';
 
 const menuItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -33,6 +34,7 @@ const menuItems = [
 function Dashboard() {
   const [activeSection, setActiveSection] = useState('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [categories, setCategories] = useState(initialCategories);
 
   return (
     <div className="dashboard-layout">
@@ -124,9 +126,12 @@ function Dashboard() {
   {activeSection === 'overview' ? (
     <Overview onNavigate={setActiveSection} />
 ): activeSection === 'add-work' ? (
-    <AddWork />
+<AddWork categories={categories} />
   ) : activeSection === 'categories' ? (
-    <Categories />
+<Categories
+  categories={categories}
+  setCategories={setCategories}
+/>
   ) : (
     <section className="dashboard-coming-soon">
       <Sparkles size={35} />

@@ -10,7 +10,7 @@ import {
   Upload,
 } from 'lucide-react';
 
-function AddWork() {
+function AddWork({ categories = [] }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
@@ -110,14 +110,18 @@ function AddWork() {
                 onChange={(e) => setCategory(e.target.value)}
                 required
               >
-                <option value="">Choose a category</option>
-                <option value="Digital Art">Digital Art</option>
-                <option value="Gacha Creations">Gacha Creations</option>
-                <option value="Animation">Animation</option>
+<option value="">Choose a category</option>
+
+{categories.map((item) => (
+  <option key={item.id} value={item.name}>
+    {item.name}
+  </option>
+))}
               </select>
-              <small>
-                Categories will eventually come from My Categories.
-              </small>
+<small>
+  Choose where this creation belongs.
+  You can add more categories in My Categories.
+</small>
             </label>
           </section>
 
