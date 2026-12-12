@@ -3,10 +3,9 @@ import { useState } from 'react';
 import {
   UserRound,
   ImagePlus,
-  Instagram,
-  Facebook,
   Globe,
   Save,
+  Link,
 } from 'lucide-react';
 
 function Profile() {
@@ -15,7 +14,7 @@ function Profile() {
     introduction: '',
     about: '',
     interests: '',
-    instagram: '',
+    tiktok: '',
     facebook: '',
     website: '',
   });
@@ -154,18 +153,18 @@ function Profile() {
           </div>
 
           <div className="profile-field">
-            <label><Instagram size={15} /> Instagram URL</label>
+            <label><Link size={15} /> TikTok URL</label>
             <input
-              name="instagram"
+              name="tiktok"
               type="url"
-              value={profile.instagram}
+              value={profile.tiktok}
               onChange={handleChange}
-              placeholder="https://instagram.com/yourusername"
+              placeholder="https://www.tiktok.com/@yourusername"
             />
           </div>
 
           <div className="profile-field">
-            <label><Facebook size={15} /> Facebook URL</label>
+            <label><Link size={15} /> Facebook URL</label>
             <input
               name="facebook"
               type="url"
