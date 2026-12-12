@@ -1,7 +1,31 @@
 
-import { FolderHeart, Trash2, Image, Video } from 'lucide-react';
+import { useState } from 'react';
+import { FolderHeart, Trash2, Image, Video, Search, SlidersHorizontal } from 'lucide-react';
 
 function MyCreations({ creations = [], setCreations }) {
+  const [search, setSearch] = useState('');
+const [statusFilter, setStatusFilter] = useState('all');
+const [categoryFilter, setCategoryFilter] = useState('all');
+const [visibleCount, setVisibleCount] = useState(9);
+
+const availableCategories = [
+  ...new Set(creations.map((item) => item.category)),
+];
+
+const filteredCreations = creations.filter((item) => {
+  const matchesSearch =
+    item.title.toLowerCase().includes(search.toLowerCase()) ||
+    item.description.toLowerCase().includes(search.toLowerCase());
+  
+  const matchesStatus =
+    statusFilter === 'all' || item.status === statusFilter;
+  
+  const matchesCategory =
+    categoryFilter === 'all' || item.category === categoryFilter;
+  
+  return matchesSearch && matchesStatus && matchesCategory;
+});
+
   function handleDelete(id) {
     const confirmed = window.confirm(
       'Are you sure you want to delete this creation?'
@@ -54,7 +78,57 @@ function MyCreations({ creations = [], setCreations }) {
   </div>
 </div>
 
-      {creations.length === 0 ? (
+<div className="creations-toolbar">
+  <div className="creations-search">
+    <Search size={17} />
+    <input
+      type="text"
+      placeholder="Search your creations..."
+      value={search}
+      onChange={(event) => {
+        setSearch(event.target.value);
+        setVisibleCount(9);
+      }}
+    />
+  </div>
+
+  <div className="creations-filters">
+    <div className="creations-filter">
+      <SlidersHorizontal size={15} />
+      <select
+        value={statusFilter}
+        onChange={(event) => {
+          setStatusFilter(event.target.value);
+          setVisibleCount(9);
+        }}
+      >
+        <option value="all">All Status</option>
+        <option value="draft">Drafts</option>
+        <option value="published">Published</option>
+      </select>
+    </div>
+
+    <div className="creations-filter">
+      <select
+        value={categoryFilter}
+        onChange={(event) => {
+          setCategoryFilter(event.target.value);
+          setVisibleCount(9);
+        }}
+      >
+        <option value="all">All Categories</option>
+
+        {availableCategories.map((item) => (
+          <option key={item} value={item}>
+            {item}
+          </option>
+        ))}
+      </select>
+    </div>
+  </div>
+</div>
+
+{filteredCreations.length === 0 ? (
         <div className="creations-empty">
           <FolderHeart size={42} />
           <h2>Your collection is waiting!</h2>
@@ -64,7 +138,7 @@ function MyCreations({ creations = [], setCreations }) {
         </div>
       ) : (
         <div className="creations-grid">
-          {creations.map((item) => (
+          {filteredCreations.slice(0, visibleCount).map((item) => (
             <article className="creation-card" key={item.id}>
               <div className="creation-media">
                 {item.isVideo ? (
@@ -122,6 +196,14 @@ function MyCreations({ creations = [], setCreations }) {
             </article>
           ))}
         </div>
+        {filteredCreations.length > visibleCount && (
+  <button
+    className="creations-load-more"
+    onClick={() => setVisibleCount((previous) => previous + 9)}
+  >
+    Load More Creations
+  </button>
+)}
       )}
     </section>
   );
