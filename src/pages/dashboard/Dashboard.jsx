@@ -24,7 +24,7 @@ import { initialCategories } from './sections/categoryData';
 import MyCreations from './sections/MyCreations';
 import ArtJourney from './sections/ArtJourney';
 import Profile from './sections/Profile';
-
+import PreviewWebsite from './sections/PreviewWebsite';
 
 const menuItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -33,6 +33,7 @@ const menuItems = [
   { id: 'categories', label: 'My Categories', icon: Tags },
   { id: 'journey', label: 'My Art Journey', icon: BookHeart },
   { id: 'profile', label: 'My Profile', icon: UserRound },
+  { id: 'preview', label: 'Preview Website', icon: Eye },
 ];
 
 function Dashboard() {
@@ -148,8 +149,13 @@ function Dashboard() {
   />
 ): activeSection === 'journey' ? (
     <ArtJourney />
-  ) : activeSection === 'profile' ? (
+): activeSection === 'profile' ? (
     <Profile />
+  ) : activeSection === 'preview' ? (
+    <PreviewWebsite
+    creations={creations}
+    categories={categories}
+  />
   ) : (
     <section className="dashboard-coming-soon">
       <Sparkles size={35} />
