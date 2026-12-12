@@ -21,17 +21,26 @@ function Placeholder({ title }) {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Navbar />
+<BrowserRouter>
+  <Routes>
+    <Route path="/dashboard" element={<Dashboard />} />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
-<Route path="/gallery" element={<Gallery />} />
-<Route path="/about" element={<About />} />
-<Route path="/journey" element={<Journey />} />
-<Route path="/dashboard" element={<Dashboard />} />
-      </Routes>
-    </BrowserRouter>
+    <Route
+      path="*"
+      element={
+        <>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/journey" element={<Journey />} />
+          </Routes>
+        </>
+      }
+    />
+  </Routes>
+</BrowserRouter>
   );
 }
 
