@@ -77,13 +77,13 @@ function AddWork() {
       <form className="add-work-form" onSubmit={handleSubmit}>
         <div className="add-work-main">
           <section className="add-work-card">
-            <h2>Project details</h2>
+            <h2>About My Work</h2>
             <p className="add-work-card-description">
               Tell us a little about your creation.
             </p>
 
             <label className="add-work-label">
-              Project title
+              Title
               <input
                 type="text"
                 placeholder="Give your creation a name"
@@ -122,9 +122,9 @@ function AddWork() {
           </section>
 
           <section className="add-work-card">
-            <h2>Project media</h2>
+            <h2>Upload Your Work</h2>
             <p className="add-work-card-description">
-              Upload an image or video of your creation.
+              Add a drawing, animation, video, or anything you've made.
             </p>
 
             {preview ? (
@@ -163,7 +163,7 @@ function AddWork() {
                   <ImagePlus size={29} />
                   <Video size={29} />
                 </div>
-                <strong>Choose your project media</strong>
+                <strong>Choose an image or video</strong>
                 <span>Images: JPG, PNG, WebP</span>
                 <span>Videos: MP4, WebM</span>
                 <span className="add-work-upload-hint">
@@ -196,7 +196,7 @@ function AddWork() {
                 onChange={() => setStatus('draft')}
               />
               <span>
-                <strong>Save as draft</strong>
+                <strong>Save for Later</strong>
                 <small>Keep it private for now.</small>
               </span>
             </label>
@@ -243,7 +243,7 @@ function AddWork() {
 
           <button type="submit" className="add-work-save">
             {status === 'draft' ? <Save size={17} /> : <Eye size={17} />}
-            {status === 'draft' ? 'Save draft' : 'Publish creation'}
+            {status === 'draft' ? 'Save for Later' : 'Publish My Work'}
           </button>
         </div>
       </form>
