@@ -22,18 +22,24 @@ function MyCreations({ creations = [], setCreations }) {
 
   return (
     <section className="creations-section">
-      <div className="creations-heading">
-        <div>
-          <span className="dashboard-eyebrow">YOUR CREATIVE COLLECTION</span>
-          <h1>My Creations</h1>
-          <p>All the things you've made, gathered in one place.</p>
-        </div>
+<div className="creations-heading">
+  <div className="creations-heading-text">
+    <span className="creations-eyebrow">
+      <FolderHeart size={13} />
+      YOUR CREATIVE SPACE
+    </span>
 
-        <div className="creations-count">
-          <FolderHeart size={20} />
-          <span>{creations.length} creations</span>
-        </div>
-      </div>
+    <h1>My Creations</h1>
+
+    <p>
+      All the things you've made, gathered in one place.
+    </p>
+  </div>
+
+  <div className="creations-count">
+    <span>{creations.length} creations</span>
+  </div>
+</div>
 
       {creations.length === 0 ? (
         <div className="creations-empty">

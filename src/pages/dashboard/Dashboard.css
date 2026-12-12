@@ -1340,20 +1340,37 @@
 .creations-heading {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: 16px;
+  margin-bottom: 0;
+}
+
+.creations-heading-text {
+  min-width: 0;
+}
+
+.creations-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
 }
 
 .creations-heading h1 {
   font-family: var(--heading-font);
-  font-size: 30px;
-  margin: 8px 0;
+  font-size: clamp(27px, 4vw, 36px);
   color: var(--charcoal);
+  margin-bottom: 8px;
 }
 
 .creations-heading p {
-  color: #817987;
-  font-size: 14px;
+  color: #89818F;
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .creations-count {
@@ -1517,10 +1534,10 @@
 }
 
 @media (max-width: 600px) {
-  .creations-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+.creations-heading {
+  align-items: flex-start;
+  flex-direction: column;
+}
 
   .creations-heading h1 {
     font-size: 26px;
