@@ -2,7 +2,7 @@
 import { Eye } from 'lucide-react';
 import Home from '../../home/Home';
 
-function PreviewWebsite() {
+function PreviewWebsite({ profile, profilePhoto }) {
   return (
     <section className="website-preview-section">
       <div className="creations-heading">
@@ -43,7 +43,11 @@ function PreviewWebsite() {
         </div>
 
         <div className="preview-website-content">
-          <Home preview />
+<Home
+  preview
+  profile={profile}
+  profilePhoto={profilePhoto}
+/>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
-
 import { useState } from 'react';
+
 import {
   UserRound,
   ImagePlus,
@@ -8,28 +8,24 @@ import {
   Link,
 } from 'lucide-react';
 
-function Profile() {
-  const [profile, setProfile] = useState({
-    name: '',
-    introduction: '',
-    about: '',
-    interests: '',
-    tiktok: '',
-    facebook: '',
-    website: '',
-  });
-
-  const [photo, setPhoto] = useState(null);
-  const [preview, setPreview] = useState('');
+function Profile({
+  profile,
+  setProfile,
+  profilePhoto,
+  setProfilePhoto,
+}) {
+  const [preview, setPreview] = useState(profilePhoto || '');
 
   function handlePhotoChange(event) {
-    const file = event.target.files[0];
-
-    if (!file) return;
-
-    setPhoto(file);
-    setPreview(URL.createObjectURL(file));
-  }
+  const file = event.target.files[0];
+  
+  if (!file) return;
+  
+  const imageUrl = URL.createObjectURL(file);
+  
+  setProfilePhoto(imageUrl);
+  setPreview(imageUrl);
+}
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -41,15 +37,10 @@ function Profile() {
   }
 
   function handleSubmit(event) {
-    event.preventDefault();
-
-    alert('Your profile changes have been saved!');
-
-    console.log({
-      ...profile,
-      photo,
-    });
-  }
+  event.preventDefault();
+  
+  alert('Your profile changes have been saved!');
+}
 
   return (
     <section className="profile-section">

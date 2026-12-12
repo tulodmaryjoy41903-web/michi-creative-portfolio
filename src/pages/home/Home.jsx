@@ -3,7 +3,11 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Heart, Palette } from 'lucide-react';
 import './Home.css';
 
-function Home({ preview = false }) {
+function Home({
+  preview = false,
+  profile = {},
+  profilePhoto = '',
+}) {
   const PageLink = ({ to, className, children }) =>
     preview ? (
       <span className={className}>{children}</span>
@@ -22,17 +26,23 @@ function Home({ preview = false }) {
             A LITTLE WORLD OF CREATIVITY
           </span>
 
-          <h1>
-            Every creation
-            <br />
-            has a <span>story.</span>
-          </h1>
+<h1>
+  {preview && profile.name
+    ? `Welcome, ${profile.name}!`
+    : (
+      <>
+        Every creation
+        <br />
+        has a <span>story.</span>
+      </>
+    )}
+</h1>
 
-          <p>
-            Welcome to my creative space! A place where
-            imagination comes to life through art, characters,
-            stories, and little experiments.
-          </p>
+<p>
+  {preview && profile.introduction
+    ? profile.introduction
+    : 'Welcome to my creative space! A place where imagination comes to life through art, characters, stories, and little experiments.'}
+</p>
 
           <div className="hero-actions">
             <PageLink to="/gallery" className="primary-button">
@@ -55,10 +65,16 @@ function Home({ preview = false }) {
           <div className="art-decoration decoration-two">✧</div>
 
           <div className="art-main-card">
-            <div className="art-placeholder">
-              <Palette size={45} />
-              <span>Your artwork goes here</span>
-            </div>
+<div className="art-placeholder">
+  {preview && profilePhoto ? (
+    <img src={profilePhoto} alt={profile.name || 'Profile'} />
+  ) : (
+    <>
+      <Palette size={45} />
+      <span>Your artwork goes here</span>
+    </>
+  )}
+</div>
             <div className="art-card-caption">
               <div>
                 <strong>A world of ideas</strong>

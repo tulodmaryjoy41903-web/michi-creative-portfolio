@@ -41,6 +41,18 @@ function Dashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [categories, setCategories] = useState(initialCategories);
   const [creations, setCreations] = useState([]);
+  
+  const [profile, setProfile] = useState({
+  name: '',
+  introduction: '',
+  about: '',
+  interests: '',
+  tiktok: '',
+  facebook: '',
+  website: '',
+});
+
+const [profilePhoto, setProfilePhoto] = useState('');
 
   return (
     <div className="dashboard-layout">
@@ -150,12 +162,19 @@ function Dashboard() {
 ): activeSection === 'journey' ? (
     <ArtJourney />
 ): activeSection === 'profile' ? (
-    <Profile />
-  ) : activeSection === 'preview' ? (
-    <PreviewWebsite
-    creations={creations}
-    categories={categories}
+    <Profile
+    profile={profile}
+    setProfile={setProfile}
+    profilePhoto={profilePhoto}
+    setProfilePhoto={setProfilePhoto}
   />
+  ) : activeSection === 'preview' ? (
+<PreviewWebsite
+  creations={creations}
+  categories={categories}
+  profile={profile}
+  profilePhoto={profilePhoto}
+/>
   ) : (
     <section className="dashboard-coming-soon">
       <Sparkles size={35} />
