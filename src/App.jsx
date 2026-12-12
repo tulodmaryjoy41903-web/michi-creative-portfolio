@@ -5,6 +5,7 @@ import Home from './pages/home/Home';
 import './App.css';
 import Gallery from './pages/gallery/Gallery';
 import About from './pages/about/About';
+import Journey from './pages/journey/Journey';
 
 function Placeholder({ title }) {
   return (
@@ -26,7 +27,7 @@ function App() {
         <Route path="/" element={<Home />} />
 <Route path="/gallery" element={<Gallery />} />
 <Route path="/about" element={<About />} />
-        <Route path="/journey" element={<Placeholder title="My Journey" />} />
+<Route path="/journey" element={<Journey />} />
       </Routes>
     </BrowserRouter>
   );
