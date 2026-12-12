@@ -6,7 +6,7 @@ import './Home.css';
 function Home({
   preview = false,
   profile = {},
-  profilePhoto = '',
+  featuredWork = null,
 }) {
   const PageLink = ({ to, className, children }) =>
     preview ? (
@@ -66,8 +66,11 @@ function Home({
 
           <div className="art-main-card">
 <div className="art-placeholder">
-  {preview && profilePhoto ? (
-    <img src={profilePhoto} alt={profile.name || 'Profile'} />
+  {preview && featuredWork ? (
+    <img
+      src={featuredWork.preview}
+      alt={featuredWork.title}
+    />
   ) : (
     <>
       <Palette size={45} />
@@ -77,8 +80,16 @@ function Home({
 </div>
             <div className="art-card-caption">
               <div>
-                <strong>A world of ideas</strong>
-                <span>Creative collection</span>
+<strong>
+  {preview && featuredWork
+    ? featuredWork.title
+    : 'A world of ideas'}
+</strong>
+<span>
+  {preview && featuredWork
+    ? featuredWork.category
+    : 'Creative collection'}
+</span>
               </div>
               <Sparkles size={22} />
             </div>

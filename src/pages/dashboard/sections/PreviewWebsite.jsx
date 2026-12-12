@@ -2,7 +2,10 @@
 import { Eye } from 'lucide-react';
 import Home from '../../home/Home';
 
-function PreviewWebsite({ profile, profilePhoto }) {
+function PreviewWebsite({ profile, creations = [] }) {
+  const featuredWork = [...creations]
+    .reverse()
+    .find((item) => item.status === 'published' && !item.isVideo);
   return (
     <section className="website-preview-section">
       <div className="creations-heading">
@@ -46,7 +49,7 @@ function PreviewWebsite({ profile, profilePhoto }) {
 <Home
   preview
   profile={profile}
-  profilePhoto={profilePhoto}
+  featuredWork={featuredWork}
 />
         </div>
       </div>
