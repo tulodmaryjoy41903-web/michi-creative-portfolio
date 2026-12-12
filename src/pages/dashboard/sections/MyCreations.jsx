@@ -19,6 +19,19 @@ function MyCreations({ creations = [], setCreations }) {
       previous.filter((item) => item.id !== id)
     );
   }
+  
+  function handlePublish(id) {
+  setCreations((previous) =>
+    previous.map((item) =>
+      item.id === id ?
+      {
+        ...item,
+        status: item.status === 'draft' ? 'published' : 'draft',
+      } :
+      item
+    )
+  );
+}
 
   return (
     <section className="creations-section">
@@ -80,21 +93,31 @@ function MyCreations({ creations = [], setCreations }) {
                   <p>{item.description}</p>
                 )}
 
-                <div className="creation-card-footer">
-                  <span>
-                    {item.isVideo ? <Video size={15} /> : <Image size={15} />}
-                    {item.isVideo ? 'Video' : 'Image'}
-                  </span>
+<div className="creation-card-footer">
+  <span>
+    {item.isVideo ? <Video size={15} /> : <Image size={15} />}
+    {item.isVideo ? 'Video' : 'Image'}
+  </span>
 
-                  <button
-                    type="button"
-                    className="creation-delete"
-                    onClick={() => handleDelete(item.id)}
-                    aria-label={`Delete ${item.title}`}
-                  >
-                    <Trash2 size={17} />
-                  </button>
-                </div>
+  <div className="creation-card-actions">
+    <button
+      type="button"
+      className="creation-publish"
+      onClick={() => handlePublish(item.id)}
+    >
+      {item.status === 'draft' ? 'Publish' : 'Move to Draft'}
+    </button>
+
+    <button
+      type="button"
+      className="creation-delete"
+      onClick={() => handleDelete(item.id)}
+      aria-label={`Delete ${item.title}`}
+    >
+      <Trash2 size={17} />
+    </button>
+  </div>
+</div>
               </div>
             </article>
           ))}

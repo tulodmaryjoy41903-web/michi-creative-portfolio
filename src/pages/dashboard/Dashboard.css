@@ -1551,3 +1551,30 @@
     min-height: 260px;
   }
 }
+
+
+/* CREATION CARD HOVER EFFECT */
+
+.creation-media img {
+  transition: transform 0.35s ease;
+}
+
+.creation-card:hover .creation-media img {
+  transform: scale(1.06);
+}
+
+.creation-card {
+  cursor: default;
+}
+
+.creation-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(52, 48, 59, 0.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creation-media img,
+  .creation-card {
+    transition: none;
+  }
+}
