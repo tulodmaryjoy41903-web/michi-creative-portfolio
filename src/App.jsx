@@ -4,6 +4,7 @@ import Navbar from './components/public/Navbar';
 import Home from './pages/home/Home';
 import './App.css';
 import Gallery from './pages/gallery/Gallery';
+import About from './pages/about/About';
 
 function Placeholder({ title }) {
   return (
@@ -24,7 +25,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
 <Route path="/gallery" element={<Gallery />} />
-        <Route path="/about" element={<Placeholder title="About Me" />} />
+<Route path="/about" element={<About />} />
         <Route path="/journey" element={<Placeholder title="My Journey" />} />
       </Routes>
     </BrowserRouter>
