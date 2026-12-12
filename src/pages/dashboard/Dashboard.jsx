@@ -21,6 +21,7 @@ import Overview from './sections/Overview';
 import AddWork from './sections/AddWork';
 import Categories from './sections/Categories';
 import { initialCategories } from './sections/categoryData';
+import MyCreations from './sections/MyCreations';
 
 const menuItems = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -35,6 +36,7 @@ function Dashboard() {
   const [activeSection, setActiveSection] = useState('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [categories, setCategories] = useState(initialCategories);
+  const [creations, setCreations] = useState([]);
 
   return (
     <div className="dashboard-layout">
@@ -126,12 +128,21 @@ function Dashboard() {
   {activeSection === 'overview' ? (
     <Overview onNavigate={setActiveSection} />
 ): activeSection === 'add-work' ? (
-<AddWork categories={categories} />
-  ) : activeSection === 'categories' ? (
-<Categories
+<AddWork
   categories={categories}
-  setCategories={setCategories}
+  creations={creations}
+  setCreations={setCreations}
 />
+): activeSection === 'categories' ? (
+    <Categories
+    categories={categories}
+    setCategories={setCategories}
+  />
+  ) : activeSection === 'creations' ? (
+    <MyCreations
+    creations={creations}
+    setCreations={setCreations}
+  />
   ) : (
     <section className="dashboard-coming-soon">
       <Sparkles size={35} />

@@ -10,7 +10,11 @@ import {
   Upload,
 } from 'lucide-react';
 
-function AddWork({ categories = [] }) {
+function AddWork({
+  categories = [],
+  creations = [],
+  setCreations = () => {},
+}) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
@@ -55,14 +59,40 @@ function AddWork({ categories = [] }) {
   }
 
   function handleSubmit(event) {
-    event.preventDefault();
-
-    alert(
-      status === 'draft'
-        ? 'Your creation is ready to be saved as a draft!'
-        : 'Your creation is ready to be published!'
-    );
+  event.preventDefault();
+  
+  if (!title.trim() || !category || !media) {
+    alert('Please complete the title, category, and upload your work.');
+    return;
   }
+  
+  const newCreation = {
+    id: Date.now(),
+    title: title.trim(),
+    description: description.trim(),
+    category,
+    media,
+    preview: URL.createObjectURL(media),
+    isVideo,
+    status,
+    createdAt: new Date().toISOString(),
+  };
+  
+  setCreations((previous) => [...previous, newCreation]);
+  
+  alert(
+    status === 'draft' ?
+    'Your work has been saved for later!' :
+    'Your work has been published!'
+  );
+  
+  setTitle('');
+  setDescription('');
+  setCategory('');
+  setMedia(null);
+  setPreview('');
+  setStatus('draft');
+}
 
   return (
     <div className="add-work-page">
