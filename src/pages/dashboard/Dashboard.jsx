@@ -23,6 +23,7 @@ import Categories from './sections/Categories';
 import { initialCategories } from './sections/categoryData';
 import MyCreations from './sections/MyCreations';
 import ArtJourney from './sections/ArtJourney';
+import Profile from './sections/Profile';
 
 
 const menuItems = [
@@ -145,9 +146,11 @@ function Dashboard() {
     creations={creations}
     setCreations={setCreations}
   />
-  ): activeSection === 'journey' ? (
-      <ArtJourney />
-    ) : (
+): activeSection === 'journey' ? (
+    <ArtJourney />
+  ) : activeSection === 'profile' ? (
+    <Profile />
+  ) : (
     <section className="dashboard-coming-soon">
       <Sparkles size={35} />
       <h1>
