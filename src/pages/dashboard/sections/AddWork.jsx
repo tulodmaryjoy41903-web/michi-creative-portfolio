@@ -1,27 +1,56 @@
 
-import { useState } from 'react';
-import { ImagePlus, X, Sparkles, Save, Eye } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import {
+  ImagePlus,
+  Video,
+  X,
+  Sparkles,
+  Save,
+  Eye,
+  Upload,
+} from 'lucide-react';
 
 function AddWork() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('');
-  const [image, setImage] = useState(null);
+  const [media, setMedia] = useState(null);
   const [preview, setPreview] = useState('');
   const [status, setStatus] = useState('draft');
 
-  function handleImageChange(event) {
+  const isVideo = media?.type.startsWith('video/');
+
+  useEffect(() => {
+    return () => {
+      if (preview) URL.revokeObjectURL(preview);
+    };
+  }, [preview]);
+
+  function handleMediaChange(event) {
     const file = event.target.files?.[0];
 
     if (!file) return;
 
-    setImage(file);
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'video/mp4',
+      'video/webm',
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      alert('Please choose a JPG, PNG, WebP, MP4, or WebM file.');
+      event.target.value = '';
+      return;
+    }
+
+    setMedia(file);
     setPreview(URL.createObjectURL(file));
   }
 
-  function removeImage() {
-    if (preview) URL.revokeObjectURL(preview);
-    setImage(null);
+  function removeMedia() {
+    setMedia(null);
     setPreview('');
   }
 
@@ -38,25 +67,23 @@ function AddWork() {
   return (
     <div className="add-work-page">
       <div className="add-work-heading">
-        <div>
-          <span className="add-work-eyebrow">
-            <Sparkles size={14} /> YOUR CREATIVE SPACE
-          </span>
-          <h1>Add a new creation</h1>
-          <p>Every little creation deserves a place to shine.</p>
-        </div>
+        <span className="add-work-eyebrow">
+          <Sparkles size={14} /> YOUR CREATIVE SPACE
+        </span>
+        <h1>Add a new creation</h1>
+        <p>Every little creation deserves a place to shine.</p>
       </div>
 
       <form className="add-work-form" onSubmit={handleSubmit}>
         <div className="add-work-main">
           <section className="add-work-card">
-            <h2>Artwork details</h2>
+            <h2>Project details</h2>
             <p className="add-work-card-description">
               Tell us a little about your creation.
             </p>
 
             <label className="add-work-label">
-              Artwork title
+              Project title
               <input
                 type="text"
                 placeholder="Give your creation a name"
@@ -69,7 +96,7 @@ function AddWork() {
             <label className="add-work-label">
               Description
               <textarea
-                placeholder="Write something about your artwork..."
+                placeholder="Write something about your project..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows="5"
@@ -89,39 +116,63 @@ function AddWork() {
                 <option value="Animation">Animation</option>
               </select>
               <small>
-                These are temporary sample categories. Later, this will
-                use the categories she creates herself.
+                Categories will eventually come from My Categories.
               </small>
             </label>
           </section>
 
           <section className="add-work-card">
-            <h2>Artwork image</h2>
+            <h2>Project media</h2>
             <p className="add-work-card-description">
-              Upload an image of your creation.
+              Upload an image or video of your creation.
             </p>
 
             {preview ? (
               <div className="add-work-preview">
-                <img src={preview} alt="Artwork preview" />
+                {isVideo ? (
+                  <video
+                    src={preview}
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                ) : (
+                  <img src={preview} alt="Project preview" />
+                )}
+
                 <button
                   type="button"
                   className="add-work-remove"
-                  onClick={removeImage}
-                  aria-label="Remove image"
+                  onClick={removeMedia}
+                  aria-label="Remove media"
                 >
                   <X size={18} />
                 </button>
+
+                <span className="add-work-media-badge">
+                  {isVideo ? (
+                    <><Video size={13} /> Video</>
+                  ) : (
+                    <><ImagePlus size={13} /> Image</>
+                  )}
+                </span>
               </div>
             ) : (
               <label className="add-work-upload">
-                <ImagePlus size={35} />
-                <strong>Choose an artwork image</strong>
-                <span>JPG, PNG, or WebP</span>
+                <div className="add-work-upload-icons">
+                  <ImagePlus size={29} />
+                  <Video size={29} />
+                </div>
+                <strong>Choose your project media</strong>
+                <span>Images: JPG, PNG, WebP</span>
+                <span>Videos: MP4, WebM</span>
+                <span className="add-work-upload-hint">
+                  Select one image or video
+                </span>
                 <input
                   type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  onChange={handleImageChange}
+                  accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+                  onChange={handleMediaChange}
                   hidden
                 />
               </label>
@@ -167,22 +218,26 @@ function AddWork() {
 
           <section className="add-work-tip">
             <Sparkles size={20} />
-            <strong>A little reminder</strong>
+            <strong>Every creation matters</strong>
             <p>
-              Your portfolio is a collection of your growth.
-              Every experiment and creation matters.
+              Whether it's an illustration, animation, or video,
+              every project is part of your creative journey.
             </p>
           </section>
         </aside>
 
         <div className="add-work-actions">
-          <button type="button" className="add-work-cancel" onClick={() => {
-            setTitle('');
-            setDescription('');
-            setCategory('');
-            removeImage();
-            setStatus('draft');
-          }}>
+          <button
+            type="button"
+            className="add-work-cancel"
+            onClick={() => {
+              setTitle('');
+              setDescription('');
+              setCategory('');
+              removeMedia();
+              setStatus('draft');
+            }}
+          >
             Clear form
           </button>
 
