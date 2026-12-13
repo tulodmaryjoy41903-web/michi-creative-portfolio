@@ -1,4 +1,4 @@
-
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Heart, Palette } from 'lucide-react';
 import './Home.css';
@@ -6,8 +6,37 @@ import './Home.css';
 function Home({
   preview = false,
   profile = {},
-  featuredWork = null,
+  featuredWorks = [],
 }) {
+  
+  const [activeWorkIndex, setActiveWorkIndex] = useState(0);
+
+useEffect(() => {
+  if (!preview || featuredWorks.length < 2) return;
+
+  const timer = window.setInterval(() => {
+    setActiveWorkIndex((previous) =>
+      (previous + 1) % featuredWorks.length
+    );
+  }, 4500);
+
+  return () => window.clearInterval(timer);
+}, [preview, featuredWorks.length]);
+
+const safeActiveIndex = featuredWorks.length
+  ? activeWorkIndex % featuredWorks.length
+  : 0;
+
+const displayedWorks = featuredWorks.length > 0
+  ? Array.from(
+      { length: Math.min(featuredWorks.length, 3) },
+      (_, index) =>
+        featuredWorks[
+          (safeActiveIndex + index) % featuredWorks.length
+        ]
+    )
+  : [];
+  
   const PageLink = ({ to, className, children }) =>
     preview ? (
       <span className={className}>{children}</span>
@@ -60,49 +89,74 @@ function Home({
           </div>
         </div>
 
-        <div className="hero-art">
-          <div className="art-decoration decoration-one">✦</div>
-          <div className="art-decoration decoration-two">✧</div>
 
-          <div className="art-main-card">
-<div className="art-placeholder">
-  {preview && featuredWork ? (
-    <img
-      src={featuredWork.preview}
-      alt={featuredWork.title}
-    />
-  ) : (
-    <>
-      <Palette size={45} />
-      <span>Your artwork goes here</span>
-    </>
+<div className={`hero-art ${preview ? 'preview-hero-art' : ''}`}>
+  <div className="art-decoration decoration-one">✦</div>
+  <div className="art-decoration decoration-two">✧</div>
+
+  {preview && featuredWorks.length > 1 && (
+    <div className="art-side-card art-side-left">
+      <div className="art-placeholder">
+        <img
+          src={featuredWorks[1].preview}
+          alt={featuredWorks[1].title}
+        />
+      </div>
+    </div>
   )}
+
+  {preview && featuredWorks.length > 2 && (
+    <div className="art-side-card art-side-right">
+      <div className="art-placeholder">
+        <img
+          src={featuredWorks[2].preview}
+          alt={featuredWorks[2].title}
+        />
+      </div>
+    </div>
+  )}
+
+  <div className="art-main-card">
+    <div className="art-placeholder">
+      {preview && featuredWorks.length > 0 ? (
+        <img
+          src={featuredWorks[0].preview}
+          alt={featuredWorks[0].title}
+        />
+      ) : (
+        <>
+          <Palette size={45} />
+          <span>Your artwork goes here</span>
+        </>
+      )}
+    </div>
+
+    <div className="art-card-caption">
+      <div>
+        <strong>
+          {preview && featuredWorks.length > 0
+            ? featuredWorks[0].title
+            : 'A world of ideas'}
+        </strong>
+        <span>
+          {preview && featuredWorks.length > 0
+            ? featuredWorks[0].category
+            : 'Creative collection'}
+        </span>
+      </div>
+      <Sparkles size={22} />
+    </div>
+  </div>
+
+  <div className="floating-note note-one">
+    <span>🎨</span> Creating
+  </div>
+
+  <div className="floating-note note-two">
+    <span>💜</span> Imagining
+  </div>
 </div>
-            <div className="art-card-caption">
-              <div>
-<strong>
-  {preview && featuredWork
-    ? featuredWork.title
-    : 'A world of ideas'}
-</strong>
-<span>
-  {preview && featuredWork
-    ? featuredWork.category
-    : 'Creative collection'}
-</span>
-              </div>
-              <Sparkles size={22} />
-            </div>
-          </div>
 
-          <div className="floating-note note-one">
-            <span>🎨</span> Creating
-          </div>
-
-          <div className="floating-note note-two">
-            <span>💜</span> Imagining
-          </div>
-        </div>
       </section>
 
       <section className="welcome-section">

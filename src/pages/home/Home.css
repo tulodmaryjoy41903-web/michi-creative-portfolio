@@ -105,23 +105,72 @@
   font-size: 12px;
 }
 
+
 .hero-art {
   position: relative;
-  min-height: 390px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, #F4DCE8, #E9DDF5, #E5F5EE);
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    145deg,
+    #FCE5EF,
+    #EEE3FA,
+    #E5F5EE
+  );
   border-radius: 45% 45% 35% 35%;
+  isolation: isolate;
 }
 
-.art-main-card {
-  width: 73%;
-  padding: 13px;
+.art-main-card,
+.art-side-card {
+  position: absolute;
+  padding: 10px;
   background: white;
   border-radius: 23px;
   box-shadow: 0 20px 50px rgba(75, 53, 94, 0.13);
-  transform: rotate(-3deg);
 }
+
+.art-main-card {
+  width: 55%;
+  z-index: 3;
+  transform: rotate(0deg);
+  animation: centerFloat 4s ease-in-out infinite;
+}
+
+.art-side-card {
+  width: 43%;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.art-side-left {
+  left: 2%;
+  transform: rotate(-10deg);
+  animation: sideFloatLeft 5s ease-in-out infinite;
+}
+
+.art-side-right {
+  right: 2%;
+  transform: rotate(10deg);
+  animation: sideFloatRight 5s ease-in-out infinite;
+}
+
+@keyframes centerFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes sideFloatLeft {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-6px) rotate(-10deg); }
+}
+
+@keyframes sideFloatRight {
+  0%, 100% { transform: translateY(0) rotate(10deg); }
+  50% { transform: translateY(-6px) rotate(10deg); }
+}
+
 
 .art-placeholder {
   min-height: 240px;
@@ -388,4 +437,97 @@
 .art-placeholder:has(img) {
   padding: 0;
   overflow: hidden;
+}
+/* Keep original public homepage artwork */
+.hero-art:not(.preview-hero-art) .art-main-card {
+  width: 73%;
+  transform: rotate(-3deg);
+  animation: none;
+}
+
+/* Preview artwork layout */
+.preview-hero-art .art-main-card {
+  width: 55%;
+}
+
+.preview-hero-art .art-side-card {
+  width: 43%;
+}
+
+@media (max-width: 800px) {
+  .preview-hero-art {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 420px) {
+  .preview-hero-art {
+    min-height: 290px;
+  }
+
+  .preview-hero-art .art-main-card {
+    width: 58%;
+  }
+
+  .preview-hero-art .art-side-card {
+    width: 46%;
+  }
+
+  .preview-hero-art .art-placeholder {
+    min-height: 175px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-hero-art .art-main-card,
+  .preview-hero-art .art-side-card {
+    animation: none;
+  }
+}
+
+/* Keep original public homepage artwork */
+.hero-art:not(.preview-hero-art) .art-main-card {
+  width: 73%;
+  transform: rotate(-3deg);
+  animation: none;
+}
+
+/* Preview artwork layout */
+.preview-hero-art .art-main-card {
+  width: 55%;
+}
+
+.preview-hero-art .art-side-card {
+  width: 43%;
+}
+
+@media (max-width: 800px) {
+  .preview-hero-art {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 420px) {
+  .preview-hero-art {
+    min-height: 290px;
+  }
+
+  .preview-hero-art .art-main-card {
+    width: 58%;
+  }
+
+  .preview-hero-art .art-side-card {
+    width: 46%;
+  }
+
+  .preview-hero-art .art-placeholder {
+    min-height: 175px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-hero-art .art-main-card,
+  .preview-hero-art .art-side-card {
+    animation: none;
+  }
 }
