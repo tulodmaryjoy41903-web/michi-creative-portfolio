@@ -489,3 +489,12 @@ pointer-events: none;
   }
 }
 
+/* Smooth artwork carousel transition */
+.preview-hero-art .art-main-card,
+.preview-hero-art .art-side-card {
+  transition: opacity 0.35s ease;
+}
+
+.preview-hero-art .artwork-fading {
+  opacity: 0;
+}

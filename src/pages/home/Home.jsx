@@ -10,16 +10,23 @@ function Home({
 }) {
   
   const [activeWorkIndex, setActiveWorkIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
 
 useEffect(() => {
   if (!preview || featuredWorks.length < 2) return;
-
+  
   const timer = window.setInterval(() => {
-    setActiveWorkIndex((previous) =>
-      (previous + 1) % featuredWorks.length
-    );
+    setIsFading(true);
+    
+    window.setTimeout(() => {
+      setActiveWorkIndex((previous) =>
+        (previous + 1) % featuredWorks.length
+      );
+      
+      setIsFading(false);
+    }, 350);
   }, 4500);
-
+  
   return () => window.clearInterval(timer);
 }, [preview, featuredWorks.length]);
 
@@ -96,7 +103,7 @@ const displayedWorks = featuredWorks.length > 0
   <div className="art-decoration decoration-two">✧</div>
 
   {preview && displayedWorks.length > 1 && (
-    <div className="art-side-card art-side-left">
+<div className={`art-side-card art-side-left ${isFading ? 'artwork-fading' : ''}`}>
       <div className="art-placeholder">
         <img
           src={displayedWorks[1].preview}
@@ -107,7 +114,7 @@ const displayedWorks = featuredWorks.length > 0
   )}
 
   {preview && displayedWorks.length > 2 && (
-    <div className="art-side-card art-side-right">
+<div className={`art-side-card art-side-right ${isFading ? 'artwork-fading' : ''}`}>
       <div className="art-placeholder">
         <img
           src={displayedWorks[2].preview}
@@ -117,7 +124,7 @@ const displayedWorks = featuredWorks.length > 0
     </div>
   )}
 
-  <div className="art-main-card">
+<div className={`art-main-card ${isFading ? 'artwork-fading' : ''}`}>
     <div className="art-placeholder">
       {preview && displayedWorks.length > 0 ? (
         <img

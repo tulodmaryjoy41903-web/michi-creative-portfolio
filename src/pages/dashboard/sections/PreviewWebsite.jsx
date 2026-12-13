@@ -8,7 +8,7 @@ function PreviewWebsite({ profile, creations = [] }) {
     (item) => item.status === 'published' && !item.isVideo
   )
   .reverse()
-  .slice(0, 3);
+  .slice(0, 5);
   return (
     <section className="website-preview-section">
       <div className="creations-heading">
