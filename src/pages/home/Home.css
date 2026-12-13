@@ -221,6 +221,8 @@
   box-shadow: 0 8px 25px rgba(75, 53, 94, 0.10);
   font-size: 12px;
   font-weight: 700;
+  z-index: 5;
+  pointer-events: none;
 }
 
 .note-one {
@@ -237,6 +239,8 @@
   position: absolute;
   color: white;
   font-size: 42px;
+  z-index: 5;
+pointer-events: none;
 }
 
 .decoration-one {
@@ -485,49 +489,3 @@
   }
 }
 
-/* Keep original public homepage artwork */
-.hero-art:not(.preview-hero-art) .art-main-card {
-  width: 73%;
-  transform: rotate(-3deg);
-  animation: none;
-}
-
-/* Preview artwork layout */
-.preview-hero-art .art-main-card {
-  width: 55%;
-}
-
-.preview-hero-art .art-side-card {
-  width: 43%;
-}
-
-@media (max-width: 800px) {
-  .preview-hero-art {
-    min-height: 340px;
-  }
-}
-
-@media (max-width: 420px) {
-  .preview-hero-art {
-    min-height: 290px;
-  }
-
-  .preview-hero-art .art-main-card {
-    width: 58%;
-  }
-
-  .preview-hero-art .art-side-card {
-    width: 46%;
-  }
-
-  .preview-hero-art .art-placeholder {
-    min-height: 175px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .preview-hero-art .art-main-card,
-  .preview-hero-art .art-side-card {
-    animation: none;
-  }
-}

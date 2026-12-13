@@ -90,27 +90,28 @@ const displayedWorks = featuredWorks.length > 0
         </div>
 
 
+
 <div className={`hero-art ${preview ? 'preview-hero-art' : ''}`}>
   <div className="art-decoration decoration-one">✦</div>
   <div className="art-decoration decoration-two">✧</div>
 
-  {preview && featuredWorks.length > 1 && (
+  {preview && displayedWorks.length > 1 && (
     <div className="art-side-card art-side-left">
       <div className="art-placeholder">
         <img
-          src={featuredWorks[1].preview}
-          alt={featuredWorks[1].title}
+          src={displayedWorks[1].preview}
+          alt={displayedWorks[1].title}
         />
       </div>
     </div>
   )}
 
-  {preview && featuredWorks.length > 2 && (
+  {preview && displayedWorks.length > 2 && (
     <div className="art-side-card art-side-right">
       <div className="art-placeholder">
         <img
-          src={featuredWorks[2].preview}
-          alt={featuredWorks[2].title}
+          src={displayedWorks[2].preview}
+          alt={displayedWorks[2].title}
         />
       </div>
     </div>
@@ -118,10 +119,10 @@ const displayedWorks = featuredWorks.length > 0
 
   <div className="art-main-card">
     <div className="art-placeholder">
-      {preview && featuredWorks.length > 0 ? (
+      {preview && displayedWorks.length > 0 ? (
         <img
-          src={featuredWorks[0].preview}
-          alt={featuredWorks[0].title}
+          src={displayedWorks[0].preview}
+          alt={displayedWorks[0].title}
         />
       ) : (
         <>
@@ -134,13 +135,13 @@ const displayedWorks = featuredWorks.length > 0
     <div className="art-card-caption">
       <div>
         <strong>
-          {preview && featuredWorks.length > 0
-            ? featuredWorks[0].title
+          {preview && displayedWorks.length > 0
+            ? displayedWorks[0].title
             : 'A world of ideas'}
         </strong>
         <span>
-          {preview && featuredWorks.length > 0
-            ? featuredWorks[0].category
+          {preview && displayedWorks.length > 0
+            ? displayedWorks[0].category
             : 'Creative collection'}
         </span>
       </div>
@@ -156,6 +157,7 @@ const displayedWorks = featuredWorks.length > 0
     <span>💜</span> Imagining
   </div>
 </div>
+
 
       </section>
 
