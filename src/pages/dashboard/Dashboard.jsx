@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Palette,
@@ -37,6 +38,7 @@ const menuItems = [
 ];
 
 function Dashboard({ categories, setCategories, creations, setCreations }) {
+  const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   
@@ -131,7 +133,7 @@ const [profilePhoto, setProfilePhoto] = useState('');
 
           <button
             className="dashboard-preview-button"
-            onClick={() => window.open('/', '_blank')}
+            onClick={() => navigate('/')}
           >
             <Eye size={17} />
             <span>View Website</span>
