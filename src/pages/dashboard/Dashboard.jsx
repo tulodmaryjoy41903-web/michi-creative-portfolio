@@ -20,7 +20,7 @@ import './Dashboard.css';
 import Overview from './sections/Overview';
 import AddWork from './sections/AddWork';
 import Categories from './sections/Categories';
-import { initialCategories } from './sections/categoryData';
+
 import MyCreations from './sections/MyCreations';
 import ArtJourney from './sections/ArtJourney';
 import Profile from './sections/Profile';
@@ -36,11 +36,10 @@ const menuItems = [
   { id: 'preview', label: 'Preview Website', icon: Eye },
 ];
 
-function Dashboard() {
+function Dashboard({ categories, setCategories, creations, setCreations }) {
   const [activeSection, setActiveSection] = useState('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [categories, setCategories] = useState(initialCategories);
-  const [creations, setCreations] = useState([]);
+  
   
   const [profile, setProfile] = useState({
   name: '',

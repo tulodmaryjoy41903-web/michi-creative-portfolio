@@ -215,3 +215,36 @@
     height: 250px;
   }
 }
+
+/* Video artwork preview */
+.work-image video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Load More button */
+.gallery-load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.gallery-load-more button {
+  border: 1px solid var(--purple);
+  background: white;
+  color: var(--purple);
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.gallery-load-more button:hover {
+  background: var(--purple);
+  color: white;
+  transform: translateY(-2px);
+}

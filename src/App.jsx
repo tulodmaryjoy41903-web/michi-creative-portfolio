@@ -1,4 +1,5 @@
-
+import { useState } from 'react';
+import { initialCategories } from './pages/dashboard/sections/categoryData';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/public/Navbar';
 import Home from './pages/home/Home';
@@ -20,10 +21,22 @@ function Placeholder({ title }) {
 }
 
 function App() {
+const [categories, setCategories] = useState(initialCategories);
+const [creations, setCreations] = useState([]);
   return (
 <BrowserRouter>
   <Routes>
-    <Route path="/dashboard" element={<Dashboard />} />
+<Route
+  path="/dashboard"
+  element={
+    <Dashboard
+      categories={categories}
+      setCategories={setCategories}
+      creations={creations}
+      setCreations={setCreations}
+    />
+  }
+/>
 
     <Route
       path="*"
@@ -32,7 +45,15 @@ function App() {
           <Navbar />
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/gallery" element={<Gallery />} />
+<Route
+  path="/gallery"
+  element={
+    <Gallery
+      categories={categories}
+      creations={creations}
+    />
+  }
+/>
             <Route path="/about" element={<About />} />
             <Route path="/journey" element={<Journey />} />
           </Routes>

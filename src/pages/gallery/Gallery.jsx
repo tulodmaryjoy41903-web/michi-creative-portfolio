@@ -3,62 +3,38 @@ import { useState } from 'react';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import './Gallery.css';
 
-const sampleCategories = [
+
+
+function Gallery({ categories = [], creations = [] }) {
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [visibleCount, setVisibleCount] = useState(9);
+  
+  const publishedWorks = creations.filter(
+    (work) => work.status === 'published'
+  );
+  
+  const galleryCategories = [
   {
     id: 'all',
     name: 'All Creations',
     description: 'A little collection of everything I create.',
   },
-  {
-    id: 'digital-art',
-    name: 'Digital Art',
-    description: 'Illustrations, drawings, and colorful ideas.',
-  },
-  {
-    id: 'gacha',
-    name: 'Gacha Creations',
-    description: 'Characters, edits, and stories made with Gacha.',
-  },
-  {
-    id: 'animation',
-    name: 'Animation',
-    description: 'Little movements and stories brought to life.',
-  },
+  ...categories.map((category) => ({
+    id: category.name,
+    name: category.name,
+    description: category.description,
+  })),
 ];
-
-const sampleWorks = [
-  {
-    id: 1,
-    title: 'A Little Daydream',
-    category: 'digital-art',
-    type: 'Digital Illustration',
-    image: '',
-  },
-  {
-    id: 2,
-    title: 'My Character',
-    category: 'gacha',
-    type: 'Character Design',
-    image: '',
-  },
-  {
-    id: 3,
-    title: 'A Story in Motion',
-    category: 'animation',
-    type: 'Animation',
-    image: '',
-  },
-];
-
-function Gallery() {
-  const [activeCategory, setActiveCategory] = useState('all');
-
+  
   const filteredWorks =
-    activeCategory === 'all'
-      ? sampleWorks
-      : sampleWorks.filter(
-          (work) => work.category === activeCategory
-        );
+    activeCategory === 'all' ?
+    publishedWorks :
+    publishedWorks.filter(
+      (work) => work.category === activeCategory
+    );
+  
+  const visibleWorks = filteredWorks.slice(0, visibleCount);
+  
 
   return (
     <main className="gallery-page">
@@ -87,13 +63,16 @@ function Gallery() {
         </div>
 
         <div className="category-filters">
-          {sampleCategories.map((category) => (
+          {galleryCategories.map((category) => (
             <button
               key={category.id}
               className={
                 activeCategory === category.id ? 'active' : ''
               }
-              onClick={() => setActiveCategory(category.id)}
+              onClick={() => {
+  setActiveCategory(category.id);
+  setVisibleCount(9);
+}}
             >
               {category.name}
             </button>
@@ -102,37 +81,55 @@ function Gallery() {
 
         <div className="category-description">
           <p>
-            {sampleCategories.find(
+            {galleryCategories.find(
               (category) => category.id === activeCategory
             )?.description}
           </p>
         </div>
 
         <div className="works-grid">
-          {filteredWorks.map((work) => (
+          {visibleWorks.map((work) => (
             <article className="work-card" key={work.id}>
               <div className="work-image">
-                {work.image ? (
-                  <img src={work.image} alt={work.title} />
-                ) : (
-                  <div className="image-placeholder">
-                    <Sparkles size={28} />
-                    <span>Artwork preview</span>
-                  </div>
-                )}
-                <span className="work-type">{work.type}</span>
+{work.isVideo ? (
+  <video
+    src={work.preview}
+    controls
+    playsInline
+    preload="metadata"
+  />
+) : (
+  <img
+    src={work.preview}
+    alt={work.title}
+    loading="lazy"
+  />
+)}
+<span className="work-type">
+  {work.isVideo ? 'Video' : work.category}
+</span>
               </div>
 
               <div className="work-info">
                 <div>
                   <h3>{work.title}</h3>
-                  <p>{work.type}</p>
+<p>{work.description || work.category}</p>
                 </div>
                 <ArrowUpRight size={20} />
               </div>
             </article>
           ))}
         </div>
+        {visibleCount < filteredWorks.length && (
+  <div className="gallery-load-more">
+    <button
+      type="button"
+      onClick={() => setVisibleCount((previous) => previous + 9)}
+    >
+      Load More
+    </button>
+  </div>
+)}
 
         {filteredWorks.length === 0 && (
           <div className="empty-gallery">
