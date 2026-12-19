@@ -13,7 +13,7 @@ function Home({
   const [isFading, setIsFading] = useState(false);
 
 useEffect(() => {
-  if (!preview || featuredWorks.length < 2) return;
+  if (featuredWorks.length < 2) return; 
   
   const timer = window.setInterval(() => {
     setIsFading(true);
@@ -28,7 +28,7 @@ useEffect(() => {
   }, 4500);
   
   return () => window.clearInterval(timer);
-}, [preview, featuredWorks.length]);
+}, [featuredWorks.length]);
 
 const safeActiveIndex = featuredWorks.length
   ? activeWorkIndex % featuredWorks.length
@@ -102,7 +102,7 @@ const displayedWorks = featuredWorks.length > 0
   <div className="art-decoration decoration-one">✦</div>
   <div className="art-decoration decoration-two">✧</div>
 
-  {preview && displayedWorks.length > 1 && (
+  {displayedWorks.length > 1 && (
 <div className={`art-side-card art-side-left ${isFading ? 'artwork-fading' : ''}`}>
       <div className="art-placeholder">
         <img
@@ -113,7 +113,7 @@ const displayedWorks = featuredWorks.length > 0
     </div>
   )}
 
-  {preview && displayedWorks.length > 2 && (
+{displayedWorks.length > 2 && (
 <div className={`art-side-card art-side-right ${isFading ? 'artwork-fading' : ''}`}>
       <div className="art-placeholder">
         <img
@@ -126,7 +126,7 @@ const displayedWorks = featuredWorks.length > 0
 
 <div className={`art-main-card ${isFading ? 'artwork-fading' : ''}`}>
     <div className="art-placeholder">
-      {preview && displayedWorks.length > 0 ? (
+      {displayedWorks.length > 0 ? (
         <img
           src={displayedWorks[0].preview}
           alt={displayedWorks[0].title}
@@ -142,14 +142,14 @@ const displayedWorks = featuredWorks.length > 0
     <div className="art-card-caption">
       <div>
         <strong>
-          {preview && displayedWorks.length > 0
-            ? displayedWorks[0].title
-            : 'A world of ideas'}
+{displayedWorks.length > 0
+  ? displayedWorks[0].title
+  : 'A world of ideas'}
         </strong>
         <span>
-          {preview && displayedWorks.length > 0
-            ? displayedWorks[0].category
-            : 'Creative collection'}
+{displayedWorks.length > 0
+  ? displayedWorks[0].category
+  : 'Creative collection'}
         </span>
       </div>
       <Sparkles size={22} />

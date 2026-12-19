@@ -44,7 +44,20 @@ const [creations, setCreations] = useState([]);
         <>
           <Navbar />
           <Routes>
-            <Route path="/" element={<Home />} />
+<Route
+  path="/"
+  element={
+    <Home
+      featuredWorks={[...creations]
+        .filter(
+          (work) =>
+            work.status === 'published' && !work.isVideo
+        )
+        .reverse()
+        .slice(0, 5)}
+    />
+  }
+/>
 <Route
   path="/gallery"
   element={
